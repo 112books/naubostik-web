@@ -104,6 +104,8 @@ hugo server --bind 0.0.0.0 --baseURL http://localhost:1313/
   `/admin/` és tècnicament funcional des d'aquí. **Pendent deliberadament:**
   convidar usuaris editors per correu (Identity → Invite users) — fase molt
   primerenca del projecte, es farà en uns dies quan l'usuari ho digui.
+
+  **Migrat a Sveltia CMS (2026-12-28):** el panell de `/admin/` ja no fa servir Decap ni Netlify Identity. Ara carrega el bundle autoallotjat de Sveltia (**5.26.1**, amb `chunks/`) i el backend es `github` sobre `112books/naubostik-web` (inici de sessió amb PAT de GitHub). Es conserva `publish_mode: editorial_workflow` i el `toml-frontmatter` de les col·leccions. El bundle, els chunks i l`index.html` els governa el repo `112books/sveltia-catala` (`./scripts/rollout.sh`); aquí no es toquen a mà. El pla de backend Gitea del VPS segueix pendent: el 28/12 `cms.naubostik.com` donava 502 (backend Flask aturat) i `git.naubostik.com` no existia.
 - **Allotjament staging:** GitHub Pages privat + workflow `.github/workflows/hugo.yml`
   (contingut públic del site; `/admin/` hi és present però sense backend
   Netlify darrere no funciona — el CMS només és operatiu a `naubostik.netlify.app`).
